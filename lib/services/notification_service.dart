@@ -21,7 +21,7 @@ class NotificationService {
   NotificationService._();
   static final NotificationService instance = NotificationService._();
 
-  final FirebaseMessaging _messaging = FirebaseMessaging.instance;
+  FirebaseMessaging get _messaging => FirebaseMessaging.instance;
   bool _initialized = false;
 
   /// Meminta izin notifikasi dan mengembalikan statusnya:
@@ -62,7 +62,7 @@ class NotificationService {
   }
 
   Future<void> init() async {
-    if (_initialized) return;
+    if (_initialized || Firebase.apps.isEmpty) return;
     _initialized = true;
 
     await requestPermission();
@@ -95,6 +95,7 @@ class NotificationService {
   }
 
   Future<void> setupInteractedMessage() async {
+    if (Firebase.apps.isEmpty) return;
     // Aplikasi TERMINATED lalu dibuka dari notifikasi
     final initial = await _messaging.getInitialMessage();
     if (initial != null) _handleTap(initial);

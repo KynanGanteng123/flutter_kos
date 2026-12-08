@@ -12,13 +12,17 @@ import 'services/notification_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  } catch (e) {
+    debugPrint('Firebase belum dikonfigurasi (abaikan jika belum flutterfire configure): $e');
+  }
   await Supabase.initialize(
     url: 'https://cmamkwzzjvgyvxcuszmq.supabase.co',
-    anonKey: 'YOUR_SUPABASE_ANON_KEY',
+    anonKey: 'sb_publishable__w1AaW8FcFPxLuzmGlV44w_AoCXf63h',
   );
 
   Supabase.instance.client.auth.onAuthStateChange.listen((data) {
