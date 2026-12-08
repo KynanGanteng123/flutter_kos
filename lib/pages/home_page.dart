@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../services/auth_service.dart';
 import '../services/kos_service.dart';
+import '../services/notification_service.dart';
 import '../services/profile_service.dart';
 import '../utils/security_test.dart';
 import '../widgets/role_guard.dart';
@@ -25,6 +26,10 @@ class _HomePageState extends State<HomePage> {
     super.initState();
     _profileFuture = ProfileService().getMyProfile();
     _kosFuture = _kosService.fetchAll();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await NotificationService.instance.init();
+      await NotificationService.instance.setupInteractedMessage();
+    });
   }
 
   void _reloadKos() {
